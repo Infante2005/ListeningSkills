@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3BirdsLearning - B1 Listening Platform</title>
+  <!-- Tailwind CSS CDN para un diseño moderno y fluido -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans flex flex-col justify-between min-h-screen">
+
+  <!-- HEADER & BRANDING -->
+  <header class="bg-gradient-to-r from-teal-600 via-emerald-600 to-indigo-600 text-white shadow-lg py-5 px-4 md:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="bg-white/20 p-2.5 rounded-full backdrop-blur-md">
+          <!-- Bird Icon SVG -->
+          <svg class="h-8 w-8 text-amber-300 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">3BirdsLearning</h1>
+          <p class="text-teal-100 text-xs md:text-sm font-medium">B1 English Listening Training Platform</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 bg-black/20 px-4 py-2 rounded-full text-xs md:text-sm font-medium backdrop-blur-sm border border-white/10">
+        <!-- Languages Icon SVG -->
+        <svg class="h-4 w-4 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 11.37 7.31 16.5 3 19" />
+        </svg>
+        Language Mode: <span class="text-amber-300 font-bold">100% English (B1 Level)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-6xl w-full mx-auto p-4 md:p-8 flex-grow">
+    
+    <!-- TAB NAVIGATION -->
+    <div class="flex flex-wrap md:flex-nowrap gap-2 bg-white p-2 rounded-2xl shadow-sm border border-slate-100 mb-8">
+      <button onclick="switchTab('pre')" id="tab-pre" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm md:text-base transition-all flex items-center justify-center gap-2 bg-teal-50 text-teal-700 shadow-sm border border-teal-200">
+        <!-- BookOpen Icon -->
+        <svg class="h-5 w-5 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span>1. Pre-Listening</span>
+        <span id="badge-pre" class="hidden">
+          <svg class="h-4 w-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+        </span>
+      </button>
+
+      <button onclick="switchTab('while')" id="tab-while" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm md:text-base transition-all flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+        <!-- Volume2 Icon -->
+        <svg class="h-5 w-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+        </svg>
+        <span>2. While-Listening</span>
+        <span id="badge-while" class="hidden">
+          <svg class="h-4 w-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+        </span>
+      </button>
+
+      <button onclick="switchTab('post')" id="tab-post" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm md:text-base transition-all flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+        <!-- Award Icon -->
+        <svg class="h-5 w-5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+        </svg>
+        <span>3. Post-Listening</span>
+        <span id="badge-post" class="hidden">
+          <svg class="h-4 w-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+        </span>
+      </button>
+
+      <button onclick="switchTab('stats')" id="tab-stats" class="py-3 px-5 rounded-xl font-bold text-sm md:text-base transition-all flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+        <!-- Sparkles Icon -->
+        <svg class="h-5 w-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+        </svg>
+        <span>Report</span>
+      </button>
+    </div>
+
+    <!-- TABS CONTENT LAYOUT -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- PRIMARY INTERACTIVE PANEL -->
+      <div class="lg:col-span-2 space-y-6">
+        
+        <!-- 1. PRE-LISTENING ACTIVITY (STAYS VISIBLE FIRST) -->
+        <section id="panel-pre" class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-100 transition-all duration-300">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+            <div>
+              <span class="text-xs font-bold text-teal-600 tracking-wider uppercase bg-teal-50 px-2.5 py-1 rounded-full">Stage 1</span>
+              <h2 class="text-xl md:text-2xl font-extrabold text-slate-800 mt-1">Pre-Listening Vocabulary Activation</h2>
+              <p class="text-slate-500 text-xs md:text-sm mt-1">Test your prior knowledge about workplace habits, health, and regulations before listening.</p>
+            </div>
+            <!-- BookOpen Big SVG -->
+            <svg class="h-10 w-10 text-teal-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+
+          <!-- Pre Questions Container -->
+          <div id="pre-questions" class="space-y-8"></div>
+
+          <!-- Bottom Actions -->
+          <div class="mt-8 flex flex-col sm:flex-row justify-between gap-4 border-t border-slate-100 pt-6">
+            <button id="btn-pre-action" onclick="submitPreListening()" class="w-full sm:w-auto px-8 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold text-xs md:text-sm tracking-wide shadow-sm transition-all flex items-center justify-center gap-2">
+              Check Pre-Listening Answers
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </button>
+            <button id="btn-pre-next" onclick="switchTab('while')" class="hidden px-6 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold text-xs md:text-sm transition-all flex items-center justify-center gap-2">
+              Go to Listening Stage
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. WHILE-LISTENING ACTIVITY (HIDDEN BY DEFAULT) -->
+        <section id="panel-while" class="hidden bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-100 transition-all duration-300">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+            <div>
+              <span class="text-xs font-bold text-emerald-600 tracking-wider uppercase bg-emerald-50 px-2.5 py-1 rounded-full">Stage 2</span>
+              <h2 class="text-xl md:text-2xl font-extrabold text-slate-800 mt-1">While-Listening Activity</h2>
+              <p class="text-slate-500 text-xs md:text-sm mt-1">Listen to the dialogue between Sarah and Mark, and answer the 10 comprehension questions.</p>
+            </div>
+            <!-- Volume Big SVG -->
+            <svg class="h-10 w-10 text-emerald-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+          </div>
+
+          <!-- AUDIO PLAYER CARD -->
+          <div class="bg-gradient-to-br from-emerald-950 to-slate-900 text-white rounded-2xl p-5 md:p-6 mb-8 border border-emerald-800/50 shadow-md">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+              <div class="flex items-center gap-4 flex-1">
+                <div class="bg-emerald-500 p-3 rounded-xl shadow-lg flex-shrink-0" id="audio-icon-container">
+                  <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                  </svg>
+                </div>
+                <div>
+                  <span id="audio-pill" class="bg-emerald-400/20 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">
+                    Audio Track (MP3 Format)
+                  </span>
+                  <h4 class="font-extrabold text-xs md:text-sm mt-0.5 text-white">
+                    Sarah & Mark: Work Habits and Wellbeing Dialogue
+                  </h4>
+                  <p id="audio-instructions" class="text-slate-300 text-[11px] mt-0.5">
+                    Press Play to start the MP3 audio.
+                  </p>
+                </div>
+              </div>
+              
+              <!-- Audio Player Buttons -->
+              <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+                <button onclick="restartAudio()" class="p-2.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl transition-all" title="Restart track">
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.5" />
+                  </svg>
+                </button>
+                <button onclick="togglePlay()" class="flex items-center gap-2 px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-900 rounded-xl font-extrabold text-xs md:text-sm shadow-md transition-all">
+                  <span id="play-button-content" class="flex items-center gap-2">
+                    <!-- Play icon -->
+                    <svg class="h-4 w-4 fill-slate-900" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                    Play Audio
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- HTML5 Audio Tag -->
+            <audio id="html5-audio" class="hidden" onended="handleAudioEnded()" onerror="handleAudioError()">
+              <source src="AUDIO-an-informal-conversation-between-two-close-friends-discussing-work-habits.mp3" type="audio/mpeg">
+              <source src="AUDIO an informal conversation between two close friends discussing work habits.wav" type="audio/wav">
+            </audio>
+
+            <!-- Playback Fallback Notification -->
+            <div id="audio-alert-box" class="hidden mt-3 p-3 bg-amber-500/15 border border-amber-500/30 rounded-xl text-[11px] text-amber-200 flex items-start gap-2">
+              <svg class="h-4 w-4 text-amber-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              <p>
+                <strong>Secure Playback Fallback:</strong> The MP3 media resource was blocked by browser frame isolation rules. Don't worry! We loaded our **AI English Voice Synthesizer (Sarah: Woman / Mark: Man)**. Press **Play** to start the dialogue!
+              </p>
+            </div>
+
+            <!-- Support options -->
+            <div class="mt-4 pt-4 border-t border-slate-800 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+              <p class="flex items-center gap-1">
+                <svg class="h-3.5 w-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Listen carefully and search for details about factory guidelines and mental health.
+              </p>
+              <button onclick="toggleTranscript()" class="text-emerald-400 hover:text-emerald-300 font-bold underline transition-all flex items-center gap-1">
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span id="transcript-toggle-text">View English Transcription</span>
+              </button>
+            </div>
+
+            <!-- Transcript box -->
+            <div id="transcript-box" class="hidden mt-4 p-4 bg-slate-800/85 rounded-xl max-h-60 overflow-y-auto text-xs text-slate-200 leading-relaxed font-mono border border-slate-700/50">
+              <p class="text-amber-300 font-bold mb-2">📄 TRANSCRIPTION (English - B1 Level):</p>
+              <p class="mb-2"><strong class="text-emerald-400">Sarah:</strong> Mark, you look absolutely exhausted. Is everything okay at the new job?</p>
+              <p class="mb-2"><strong className="text-amber-400">Mark:</strong> Honestly, Sarah, it's a lot. I've been staying late every night just to keep up with the workload.</p>
+              <p class="mb-2"><strong class="text-emerald-400">Sarah:</strong> I can see that. You should take regular breaks during the day, you know? Taking even five minutes to breathe makes a big difference.</p>
+              <p class="mb-2"><strong class="text-amber-400">Mark:</strong> I know, I know. But if I stop, I get behind. Sometimes I even skip my lunch break or ignore the safety gear protocols just to speed things up.</p>
+              <p class="mb-2"><strong class="text-emerald-400">Sarah:</strong> Mark, no! That's dangerous. Employees must follow safety regulations at all times. It's not a choice.</p>
+              <p class="mb-2"><strong class="text-amber-400">Mark:</strong> I guess you're right. It's just hard to switch off. Even when I get home, I'm constantly checking my emails.</p>
+              <p class="mb-2"><strong class="text-emerald-400">Sarah:</strong> That's a fast track to burnout. You ought to try to disconnect from work after office hours. Turn off your notifications!</p>
+              <p class="mb-2"><strong class="text-amber-400">Mark:</strong> Yeah, my wife actually said the same thing last night. She feels like I'm never truly there.</p>
+              <p class="mb-2"><strong class="text-emerald-400">Sarah:</strong> She's right, Mark. Workers must wear protective equipment in dangerous areas at the factory. That keeps you safe physically. But you also need to protect your personal life. You should spend more time with your family. Work can wait.</p>
+              <p class="mb-2"><strong class="text-amber-400">Mark:</strong> Thanks, Sarah. I needed to hear that. I'll try to start making some changes today.</p>
+            </div>
+          </div>
+
+          <!-- While Questions Container -->
+          <div class="space-y-6">
+            <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-4">
+              10 While-Listening Comprehension Questions:
+            </h3>
+            <div id="while-questions" class="space-y-6"></div>
+          </div>
+
+          <!-- Bottom Actions -->
+          <div class="mt-8 flex flex-col sm:flex-row justify-between gap-4 border-t border-slate-100 pt-6">
+            <button id="btn-while-action" onclick="submitWhileListening()" class="w-full sm:w-auto px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs md:text-sm tracking-wide shadow-sm transition-all flex items-center justify-center gap-2">
+              Verify Answers
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </button>
+            <button id="btn-while-next" onclick="switchTab('post')" class="hidden px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs md:text-sm transition-all flex items-center justify-center gap-2">
+              Go to Post-Listening
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. POST-LISTENING ACTIVITY (HIDDEN BY DEFAULT) -->
+        <section id="panel-post" class="hidden bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-100 transition-all duration-300">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+            <div>
+              <span class="text-xs font-bold text-indigo-600 tracking-wider uppercase bg-indigo-50 px-2.5 py-1 rounded-full">Stage 3</span>
+              <h2 class="text-xl md:text-2xl font-extrabold text-slate-800 mt-1">Post-Listening Grammatical Consolidation</h2>
+              <p class="text-slate-500 text-xs md:text-sm mt-1">Strengthen your understanding. Analyze B1 modal verbs of advice, warning, and obligation used by the characters.</p>
+            </div>
+            <!-- Award Big SVG -->
+            <svg class="h-10 w-10 text-indigo-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+          </div>
+
+          <!-- Post Questions Container -->
+          <div id="post-questions" class="space-y-8"></div>
+
+          <!-- Bottom Actions -->
+          <div class="mt-8 flex flex-col sm:flex-row justify-between gap-4 border-t border-slate-100 pt-6">
+            <button id="btn-post-action" onclick="submitPostListening()" class="w-full sm:w-auto px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs md:text-sm tracking-wide shadow-sm transition-all flex items-center justify-center gap-2">
+              Verify Post-Listening Answers
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </button>
+            <button id="btn-post-next" onclick="switchTab('stats')" class="hidden px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-xs md:text-sm transition-all flex items-center justify-center gap-2">
+              See Final Report Card
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4. DASHBOARD/REPORT (HIDDEN BY DEFAULT) -->
+        <section id="panel-stats" class="hidden bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-100 transition-all duration-300">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+            <div>
+              <span class="text-xs font-bold text-amber-600 tracking-wider uppercase bg-amber-50 px-2.5 py-1 rounded-full">Dashboard</span>
+              <h2 class="text-xl md:text-2xl font-extrabold text-slate-800 mt-1">Your Performance Dashboard</h2>
+              <p class="text-slate-500 text-xs md:text-sm mt-1">Review your score and precision across all 3 active listening stages.</p>
+            </div>
+            <!-- Award Big Gold SVG -->
+            <svg class="h-10 w-10 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+          </div>
+
+          <!-- Score Cards Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+            <!-- Pre-Listening Score Card -->
+            <div class="p-5 rounded-2xl bg-teal-50 border border-teal-100 text-center">
+              <h4 class="text-xs font-bold text-teal-800 uppercase tracking-wide">1. Pre-Listening</h4>
+              <div id="card-pre-content" class="mt-3">
+                <p class="text-xs text-slate-500">Unfinished</p>
+                <button onclick="switchTab('pre')" class="mt-3 text-xs font-bold text-teal-600 underline">Start now</button>
+              </div>
+            </div>
+
+            <!-- While-Listening Score Card -->
+            <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-100 text-center">
+              <h4 class="text-xs font-bold text-emerald-800 uppercase tracking-wide">2. While-Listening</h4>
+              <div id="card-while-content" class="mt-3">
+                <p class="text-xs text-slate-500">Unfinished</p>
+                <button onclick="switchTab('while')" class="mt-3 text-xs font-bold text-emerald-600 underline">Start now</button>
+              </div>
+            </div>
+
+            <!-- Post-Listening Score Card -->
+            <div class="p-5 rounded-2xl bg-indigo-50 border border-indigo-100 text-center">
+              <h4 class="text-xs font-bold text-indigo-800 uppercase tracking-wide">3. Post-Listening</h4>
+              <div id="card-post-content" class="mt-3">
+                <p class="text-xs text-slate-500">Unfinished</p>
+                <button onclick="switchTab('post')" class="mt-3 text-xs font-bold text-indigo-600 underline">Start now</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Badge Container -->
+          <div id="completion-badge-container">
+            <div class="p-5 bg-slate-100 border border-slate-200 rounded-xl text-xs text-slate-600 text-center">
+              Please finish all 3 training stages to unlock your 3BirdsLearning Accomplishment Badge.
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- SIDEBAR PANELS -->
+      <div class="space-y-6">
+        
+        <!-- ABOUT THE DIALOGUE -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
+          <div class="flex items-center gap-2 mb-4">
+            <!-- BookOpen Icon -->
+            <svg class="h-5 w-5 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <h3 class="font-extrabold text-slate-800 text-sm md:text-base">About this Dialogue</h3>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            This activity introduces a native informal conversation between close friends (<strong class="text-teal-600">Sarah</strong> and <strong class="text-emerald-600">Mark</strong>). They debate physical safety measures in industrial spaces, setting professional boundaries, and overcoming work exhaustion.
+          </p>
+          
+          <div class="mt-4 pt-4 border-t border-slate-100 space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-500">CEFR Target Level:</span>
+              <span class="font-bold text-teal-600 text-xs">B1 (Intermediate)</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Grammar Focus:</span>
+              <span class="font-bold text-slate-700 text-xs">Modals (Must, Should, Ought to)</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Thematic Field:</span>
+              <span class="font-bold text-slate-700 text-xs">Healthy Work Habits & Safety</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KEY VOCABULARY BANK -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
+          <div class="flex items-center gap-2 mb-4">
+            <!-- Sparkles Icon -->
+            <svg class="h-5 w-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+            <h3 class="font-extrabold text-slate-800 text-sm md:text-base">B1 Key Vocabulary Bank</h3>
+          </div>
+          <p class="text-xs text-slate-500 mb-4">Study these crucial workplace terms to improve your vocabulary comprehension index.</p>
+          
+          <div id="vocabulary-bank-container" class="space-y-4"></div>
+        </div>
+
+        <!-- INDUSTRIAL SAFETY GUIDELINES -->
+        <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-3xl p-6 border border-indigo-200/50">
+          <div class="flex items-center gap-2 mb-3">
+            <!-- ShieldAlert Icon -->
+            <svg class="h-5 w-5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m0-6v2m0-6H7.81a2 2 0 00-1.681 1.01l-4.12 7.152a2 2 0 001.68 3h16.62a2 2 0 001.68-3l-4.12-7.152a2 2 0 00-1.681-1.01H12z" />
+            </svg>
+            <h3 class="font-extrabold text-indigo-900 text-sm">Industrial Safety Guidelines</h3>
+          </div>
+          <p class="text-xs text-indigo-950 leading-relaxed mb-4">
+            During the conversation, Sarah states that physical safety protocols are not personal options. Every employee <span class="font-bold text-indigo-600">must</span> utilize recommended safety gears to satisfy industrial safety regulations.
+          </p>
+          <div class="flex items-center gap-2 text-[11px] font-bold text-indigo-700 bg-white/60 p-2.5 rounded-xl">
+            <!-- Heart Icon -->
+            <svg class="h-4 w-4 text-rose-500 animate-pulse fill-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            <span>"Work can wait, protect your personal life."</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- WEBAPP FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 py-6 px-4 border-t border-slate-900 text-center text-xs">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <p>© 2026 3BirdsLearning Training Suite. Developed for immersive B1 English instruction.</p>
+      <div class="flex gap-4">
+        <a href="#" class="hover:text-white transition-all">Terms of Service</a>
+        <a href="#" class="hover:text-white transition-all">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CLIENT-SIDE APP ENGINE -->
+  <script>
+    // State management object
+    const appState = {
+      activeTab: 'pre',
+      preAnswers: {},
+      whileAnswers: {},
+      postAnswers: {},
+      preSubmitted: false,
+      whileSubmitted: false,
+      postSubmitted: false,
+      audioPlaying: false,
+      useSyntheticVoice: false,
+      voicesLoaded: false,
+      femaleVoice: null,
+      maleVoice: null
+    };
+
+    // Dialog text structure for fallback speech synthesis
+    const dialogueLines = [
+      { speaker: "Sarah", text: "Mark, you look absolutely exhausted. Is everything okay at the new job?" },
+      { speaker: "Mark", text: "Honestly, Sarah, it's a lot. I've been staying late every night just to keep up with the workload." },
+      { speaker: "Sarah", text: "I can see that. You should take regular breaks during the day, you know? Taking even five minutes to breathe makes a big difference." },
+      { speaker: "Mark", text: "I know, I know. But if I stop, I get behind. Sometimes I even skip my lunch break or ignore the safety gear protocols just to speed things up." },
+      { speaker: "Sarah", text: "Mark, no! That's dangerous. Employees must follow safety regulations at all times. It's not a choice." },
+      { speaker: "Mark", text: "I guess you're right. It's just hard to switch off. Even when I get home, I'm constantly checking my emails." },
+      { speaker: "Sarah", text: "That's a fast track to burnout. You ought to try to disconnect from work after office hours. Turn off your notifications!" },
+      { speaker: "Mark", text: "Yeah, my wife actually said the same thing last night. She feels like I'm never truly there." },
+      { speaker: "Sarah", text: "She's right, Mark. Workers must wear protective equipment in dangerous areas at the factory. That keeps you safe physically. But you also need to protect your personal life. You should spend more time with your family. Work can wait." },
+      { speaker: "Mark", text: "Thanks, Sarah. I needed to hear that. I'll try to start making some changes today." }
+    ];
+
+    // Data structures in pure JS (matching previous implementation)
+    const vocabularyBank = [
+      { word: 'Burnout', translation: 'Extreme exhaustion', definition: 'A state of emotional, physical, and mental exhaustion caused by excessive and prolonged work stress.' },
+      { word: 'Workload', translation: 'Work load', definition: 'The total amount of work and tasks assigned to a particular employee.' },
+      { word: 'Safety gear', translation: 'Security equipment', definition: 'Helmets, safety goggles, gloves, or boots designed to protect workers from accidents.' },
+      { word: 'Ought to', translation: 'Should (Strong advice)', definition: 'A modal verb used to express a strong recommendation or a moral duty.' },
+      { word: 'Switch off', translation: 'Disconnect', definition: 'To stop thinking about work or responsibilities so you can relax completely.' }
+    ];
+
+    const preQuestions = [
+      {
+        id: 1,
+        question: "Which of the following best describes the term 'Work-Life Balance'?",
+        options: [
+          { key: 'a', text: 'Spending 90% of your time working to earn a higher salary.' },
+          { key: 'b', text: 'An equal or supportive distribution between your professional duties and personal life.' },
+          { key: 'c', text: 'Avoiding work completely to spend all day resting.' },
+          { key: 'd', text: 'Working only on weekends and holidays.' }
+        ],
+        correct: 'b',
+        explanation: "Work-life balance represents a healthy distribution between work duties and personal/family time."
+      },
+      {
+        id: 2,
+        question: "If a company has strict 'safety regulations', what does it mean for the employees?",
+        options: [
+          { key: 'a', text: 'They can decide whether to follow the rules or ignore them.' },
+          { key: 'b', text: 'They must follow official safety rules to prevent workplace accidents.' },
+          { key: 'c', text: 'They only apply when the manager is watching.' },
+          { key: 'd', text: 'The rules are recommendations designed only for office rooms.' }
+        ],
+        correct: 'b',
+        explanation: "Safety regulations are official, mandatory rules that protect employees from getting hurt at work."
+      },
+      {
+        id: 3,
+        question: "What is a common physical or emotional symptom of experiencing 'burnout'?",
+        options: [
+          { key: 'a', text: 'Feeling extremely energized and ready to work extra hours.' },
+          { key: 'b', text: 'Having a lot of creative ideas for new business projects.' },
+          { key: 'c', text: 'Feeling constantly exhausted, unmotivated, and physically drained.' },
+          { key: 'd', text: 'Improving communication with co-workers automatically.' }
+        ],
+        correct: 'c',
+        explanation: "Burnout causes constant exhaustion, lack of energy, and reduced performance at work."
+      }
+    ];
+
+    const whileQuestions = [
+      {
+        id: 1,
+        question: "How does Sarah describe Mark's physical appearance at the beginning of the conversation?",
+        options: [
+          { key: 'a', text: 'He looks incredibly energetic and happy.' },
+          { key: 'b', text: 'He looks absolutely exhausted.' },
+          { key: 'c', text: 'He looks distracted and angry.' },
+          { key: 'd', text: 'He looks professional but a bit late.' }
+        ],
+        correct: 'b',
+        explanation: "Sarah starts by telling Mark: 'Mark, you look absolutely exhausted.' This means he looks extremely tired."
+      },
+      {
+        id: 2,
+        question: "Why has Mark been staying late every single night at his new job?",
+        options: [
+          { key: 'a', text: 'He wants to get a promotion very quickly.' },
+          { key: 'b', text: 'He loves spending time at the office.' },
+          { key: 'c', text: 'Just to keep up with the workload.' },
+          { key: 'd', text: 'To avoid going home to his family.' }
+        ],
+        correct: 'c',
+        explanation: "Mark explains that he stays late at the office 'just to keep up with the workload'."
+      },
+      {
+        id: 3,
+        question: "What is Sarah's specific recommendation regarding taking breaks during the day?",
+        options: [
+          { key: 'a', text: 'He should sleep for two hours after lunch.' },
+          { key: 'b', text: 'He must take a full day off every week.' },
+          { key: 'c', text: 'He should take regular breaks, even just 5 minutes to breathe.' },
+          { key: 'd', text: 'He should only rest when he finishes all his tasks.' }
+        ],
+        correct: 'c',
+        explanation: "Sarah suggests taking regular breaks. She says even five minutes to breathe can make a major difference."
+      },
+      {
+        id: 4,
+        question: "What danger does Mark admit he does just to 'speed things up' at work?",
+        options: [
+          { key: 'a', text: 'He leaves the office earlier than allowed.' },
+          { key: 'b', text: 'He skips lunch breaks and ignores safety gear protocols.' },
+          { key: 'c', text: 'He asks his co-workers to do his job.' },
+          { key: 'd', text: 'He operates machinery without a license.' }
+        ],
+        correct: 'b',
+        explanation: "Mark confesses: 'Sometimes I even skip my lunch break or ignore the safety gear protocols just to speed things up.'"
+      },
+      {
+        id: 5,
+        question: "How does Sarah react when Mark mentions skipping safety protocols?",
+        options: [
+          { key: 'a', text: 'She agrees that saving time is more important.' },
+          { key: 'b', text: 'She says employees must follow safety regulations at all times; it is not a choice.' },
+          { key: 'c', text: 'She tells him to ask his manager for permission first.' },
+          { key: 'd', text: 'She laughs and says he is being too dramatic.' }
+        ],
+        correct: 'b',
+        explanation: "Sarah responds: 'Mark, no! That’s dangerous. Employees must follow safety regulations at all times. It's not a choice.'"
+      },
+      {
+        id: 6,
+        question: "What does Mark do even when he gets home from work?",
+        options: [
+          { key: 'a', text: 'He cooks dinner for his family.' },
+          { key: 'b', text: 'He immediately goes to sleep.' },
+          { key: 'c', text: 'He is constantly checking his emails.' },
+          { key: 'd', text: 'He plays video games to relax.' }
+        ],
+        correct: 'c',
+        explanation: "Mark admits that when he is home, he is 'constantly checking emails'."
+      },
+      {
+        id: 7,
+        question: "Sarah warns Mark that his habits are a 'fast track' to what consequence?",
+        options: [
+          { key: 'a', text: 'Getting a salary raise.' },
+          { key: 'b', text: 'A fast track to burnout.' },
+          { key: 'c', text: 'Losing his job immediately.' },
+          { key: 'd', text: 'Becoming the best employee of the month.' }
+        ],
+        correct: 'b',
+        explanation: "Sarah warns him: 'That’s a fast track to burnout.'"
+      },
+      {
+        id: 8,
+        question: "Who told Mark the exact same advice about disconnecting the previous night?",
+        options: [
+          { key: 'a', text: 'His boss.' },
+          { key: 'b', text: 'His doctor.' },
+          { key: 'c', text: 'His wife.' },
+          { key: 'd', text: 'His dad.' }
+        ],
+        correct: 'c',
+        explanation: "Mark says: 'Yeah, my wife actually said the same thing last night.'"
+      },
+      {
+        id: 9,
+        question: "How does Mark's wife feel when he is at home, according to the conversation?",
+        options: [
+          { key: 'a', text: 'She feels proud of his work ethic.' },
+          { key: 'b', text: 'She feels like he is never truly there.' },
+          { key: 'c', text: 'She is happy he is earning more money.' },
+          { key: 'd', text: 'She feels like he is always talking to her.' }
+        ],
+        correct: 'b',
+        explanation: "Mark mentions that his wife 'feels like I’m never truly there' because of his work distraction."
+      },
+      {
+        id: 10,
+        question: "What is Sarah's final physical safety reminder and personal advice for Mark?",
+        options: [
+          { key: 'a', text: 'Workers must wear protective equipment in dangerous areas, and he should spend more time with his family because work can wait.' },
+          { key: 'b', text: 'He must work faster during mornings and sleep during the afternoon.' },
+          { key: 'c', text: 'He should resign immediately and find an easier job.' },
+          { key: 'd', text: 'He should wear his safety gear at home too.' }
+        ],
+        correct: 'a',
+        explanation: "Sarah's final advice reminds him to wear protective gear at the factory and to spend more time with his family because 'work can wait'."
+      }
+    ];
+
+    const postQuestions = [
+      {
+        id: 1,
+        question: "Sarah says: 'You ought to try to disconnect from work.' What does 'ought to' express in this context?",
+        options: [
+          { key: 'a', text: 'A strong prohibition or forbidden action.' },
+          { key: 'b', text: 'A past habit that is no longer true.' },
+          { key: 'c', text: 'A recommendation or moral advice (similar to should).' },
+          { key: 'd', text: 'An absolute physical impossibility.' }
+        ],
+        correct: 'c',
+        explanation: "'Ought to' is a modal verb used to give advice, recommendations, or strong moral suggestions, similar to 'should'."
+      },
+      {
+        id: 2,
+        question: "Complete the rule with the correct modal verb used by Sarah: 'Employees ______ follow safety regulations. It's NOT a choice.'",
+        options: [
+          { key: 'a', text: 'might' },
+          { key: 'b', text: 'must' },
+          { key: 'c', text: 'should not' },
+          { key: 'd', text: 'don\'t have to' }
+        ],
+        correct: 'b',
+        explanation: "We use 'must' for strict rules and obligations that are not optional."
+      },
+      {
+        id: 3,
+        question: "Based on the dialogue, what is the best strategy to prevent 'burnout'?",
+        options: [
+          { key: 'a', text: 'Checking work emails right before sleeping to stay prepared.' },
+          { key: 'b', text: 'Ignoring safety equipment to finish physical tasks faster.' },
+          { key: 'c', text: 'Setting boundaries, taking micro-breaks, and turning off work notifications after hours.' },
+          { key: 'd', text: 'Working on weekends to reduce the weekday workload.' }
+        ],
+        correct: 'c',
+        explanation: "Setting healthy boundaries, resting regularly, and turning off work devices are the best strategies to prevent burnout."
+      }
+    ];
+
+    // Load SpeechSynthesis Voices with gender filtering
+    function selectGenderVoices() {
+      if (!window.speechSynthesis) return;
+      const allVoices = window.speechSynthesis.getVoices();
+      
+      // Filter English voices
+      const englishVoices = allVoices.filter(v => v.lang.startsWith('en'));
+      if (englishVoices.length === 0) return;
+
+      // Prioritized Female Voice names for Sarah
+      const femaleKeywords = ['zira', 'samantha', 'karen', 'hazel', 'susan', 'female', 'google us english', 'moira', 'tessa'];
+      let foundFemale = null;
+      for (const keyword of femaleKeywords) {
+        foundFemale = englishVoices.find(v => v.name.toLowerCase().includes(keyword));
+        if (foundFemale) break;
+      }
+      appState.femaleVoice = foundFemale || englishVoices[0];
+
+      // Prioritized Male Voice names for Mark
+      const maleKeywords = ['david', 'george', 'richard', 'daniel', 'male', 'google uk english male', 'peter', 'tom'];
+      let foundMale = null;
+      for (const keyword of maleKeywords) {
+        foundMale = englishVoices.find(v => v.name.toLowerCase().includes(keyword));
+        if (foundMale) break;
+      }
+      appState.maleVoice = foundMale || englishVoices[Math.min(1, englishVoices.length - 1)];
+
+      appState.voicesLoaded = true;
+    }
+
+    if (window.speechSynthesis) {
+      selectGenderVoices();
+      window.speechSynthesis.onvoiceschanged = selectGenderVoices;
+    }
+
+    // Toggle Navigation Tabs
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      
+      // Update panel visibilities
+      ['pre', 'while', 'post', 'stats'].forEach(id => {
+        const panel = document.getElementById(`panel-${id}`);
+        const tabBtn = document.getElementById(`tab-${id}`);
+        
+        if (id === tabId) {
+          panel.classList.remove('hidden');
+          // Activar tab style
+          tabBtn.className = getTabStyle(id, true);
+        } else {
+          panel.classList.add('hidden');
+          // Desactivar tab style
+          tabBtn.className = getTabStyle(id, false);
+        }
+      });
+
+      // Stop speech if switching tabs
+      if (tabId !== 'while' && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+        appState.audioPlaying = false;
+        updateAudioButtonUI();
+      }
+
+      if (tabId === 'stats') {
+        renderDashboard();
+      }
+    }
+
+    function getTabStyle(tabId, isActive) {
+      const base = "flex-1 py-3 px-4 rounded-xl font-bold text-sm md:text-base transition-all flex items-center justify-center gap-2 ";
+      if (isActive) {
+        if (tabId === 'pre') return base + "bg-teal-50 text-teal-700 shadow-sm border border-teal-200";
+        if (tabId === 'while') return base + "bg-emerald-50 text-emerald-700 shadow-sm border border-emerald-200";
+        if (tabId === 'post') return base + "bg-indigo-50 text-indigo-700 shadow-sm border border-indigo-200";
+        if (tabId === 'stats') return "py-3 px-5 rounded-xl font-bold text-sm md:text-base transition-all flex items-center justify-center gap-2 bg-amber-50 text-amber-700 shadow-sm border border-amber-200";
+      } else {
+        return base + "text-slate-600 hover:bg-slate-50 hover:text-slate-900";
+      }
+    }
+
+    // Render Side Vocabulary Bank
+    function renderVocabularyBank() {
+      const container = document.getElementById('vocabulary-bank-container');
+      container.innerHTML = vocabularyBank.map(item => `
+        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 hover:border-slate-200 transition-all">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-xs text-slate-800">${item.word}</span>
+            <span class="text-[10px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded font-medium">${item.translation}</span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed font-sans">${item.definition}</p>
+        </div>
+      `).join('');
+    }
+
+    // Render Pre-Listening Quiz
+    function renderPreQuestions() {
+      const container = document.getElementById('pre-questions');
+      container.innerHTML = preQuestions.map((q, index) => `
+        <div class="p-4 md:p-5 rounded-2xl bg-slate-50 border border-slate-200/60 hover:shadow-sm transition-all">
+          <h4 class="font-bold text-slate-800 text-sm md:text-base mb-4 flex gap-2">
+            <span class="text-teal-600">${index + 1}.</span> ${q.question}
+          </h4>
+          <div class="grid grid-cols-1 gap-2">
+            ${q.options.map(opt => `
+              <button 
+                id="opt-pre-${q.id}-${opt.key}" 
+                onclick="selectOption('pre', ${q.id}, '${opt.key}')"
+                class="w-full text-left p-3.5 rounded-xl border text-xs md:text-sm bg-white border-slate-200 hover:bg-slate-100 text-slate-700 transition-all duration-150 flex items-start gap-3 font-medium"
+              >
+                <span class="font-bold uppercase opacity-80">${opt.key})</span>
+                <span>${opt.text}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="explanation-pre-${q.id}" class="hidden mt-4 p-3.5 bg-blue-50 border border-blue-100 rounded-xl text-xs text-blue-800 flex gap-2">
+            <svg class="h-4 w-4 text-blue-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div>
+              <p class="font-bold text-blue-900">Academic Explanation:</p>
+              <p class="mt-1">${q.explanation}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render While-Listening Quiz
+    function renderWhileQuestions() {
+      const container = document.getElementById('while-questions');
+      container.innerHTML = whileQuestions.map((q, index) => `
+        <div class="p-4 md:p-5 rounded-2xl bg-slate-50 border border-slate-200/60 hover:shadow-sm transition-all">
+          <h4 class="font-bold text-slate-800 text-sm md:text-base mb-4 flex gap-2">
+            <span class="text-emerald-600 font-extrabold">${index + 1}.</span> ${q.question}
+          </h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            ${q.options.map(opt => `
+              <button 
+                id="opt-while-${q.id}-${opt.key}" 
+                onclick="selectOption('while', ${q.id}, '${opt.key}')"
+                class="w-full text-left p-3 rounded-xl border text-xs md:text-sm bg-white border-slate-200 hover:bg-slate-100 text-slate-700 transition-all duration-150 flex items-start gap-2 font-medium"
+              >
+                <span class="font-bold uppercase opacity-85">${opt.key})</span>
+                <span>${opt.text}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="explanation-while-${q.id}" class="hidden mt-3.5 p-3 bg-emerald-50 border border-emerald-100 rounded-xl text-xs text-emerald-800 flex gap-2">
+            <svg class="h-4 w-4 text-emerald-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div>
+              <p class="font-bold text-emerald-900">Evidence from the Conversation:</p>
+              <p class="mt-0.5">${q.explanation}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Post-Listening Quiz
+    function renderPostQuestions() {
+      const container = document.getElementById('post-questions');
+      container.innerHTML = postQuestions.map((q, index) => `
+        <div class="p-4 md:p-5 rounded-2xl bg-slate-50 border border-slate-200/60 hover:shadow-sm transition-all">
+          <h4 class="font-bold text-slate-800 text-sm md:text-base mb-4 flex gap-2">
+            <span class="text-indigo-600">${index + 1}.</span> ${q.question}
+          </h4>
+          <div class="grid grid-cols-1 gap-2">
+            ${q.options.map(opt => `
+              <button 
+                id="opt-post-${q.id}-${opt.key}" 
+                onclick="selectOption('post', ${q.id}, '${opt.key}')"
+                class="w-full text-left p-3.5 rounded-xl border text-xs md:text-sm bg-white border-slate-200 hover:bg-slate-100 text-slate-700 transition-all duration-150 flex items-start gap-3 font-medium"
+              >
+                <span class="font-bold uppercase opacity-80">${opt.key})</span>
+                <span>${opt.text}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="explanation-post-${q.id}" class="hidden mt-4 p-3.5 bg-indigo-50 border border-indigo-100 rounded-xl text-xs text-indigo-850 flex gap-2">
+            <svg class="h-4 w-4 text-indigo-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div>
+              <p class="font-bold text-indigo-900">B1 Modal Analysis:</p>
+              <p class="mt-0.5">${q.explanation}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Select Quiz Options and highlight selection
+    function selectOption(stage, questionId, optionKey) {
+      // Guard submitted states
+      if (stage === 'pre' && appState.preSubmitted) return;
+      if (stage === 'while' && appState.whileSubmitted) return;
+      if (stage === 'post' && appState.postSubmitted) return;
+
+      const answersObj = appState[`${stage}Answers`];
+      answersObj[questionId] = optionKey;
+
+      // Update button colors
+      const questionsList = stage === 'pre' ? preQuestions : (stage === 'while' ? whileQuestions : postQuestions);
+      const question = questionsList.find(q => q.id === questionId);
+      
+      question.options.forEach(opt => {
+        const btn = document.getElementById(`opt-${stage}-${questionId}-${opt.key}`);
+        if (opt.key === optionKey) {
+          // Selected style before submit
+          if (stage === 'pre') btn.className = "w-full text-left p-3.5 rounded-xl border text-xs md:text-sm bg-teal-600 text-white border-teal-600 transition-all duration-150 flex items-start gap-3 font-medium shadow-sm";
+          if (stage === 'while') btn.className = "w-full text-left p-3 rounded-xl border text-xs md:text-sm bg-emerald-600 text-white border-emerald-600 transition-all duration-150 flex items-start gap-2 font-medium shadow-sm";
+          if (stage === 'post') btn.className = "w-full text-left p-3.5 rounded-xl border text-xs md:text-sm bg-indigo-600 text-white border-indigo-600 transition-all duration-150 flex items-start gap-3 font-medium shadow-sm";
+        } else {
+          // Deselected style
+          btn.className = stage === 'while' 
+            ? "w-full text-left p-3 rounded-xl border text-xs md:text-sm bg-white border-slate-200 hover:bg-slate-100 text-slate-700 transition-all duration-150 flex items-start gap-2 font-medium"
+            : "w-full text-left p-3.5 rounded-xl border text-xs md:text-sm bg-white border-slate-200 hover:bg-slate-100 text-slate-700 transition-all duration-150 flex items-start gap-3 font-medium";
+        }
+      });
+    }
+
+    // Submit Pre-Listening Stage
+    function submitPreListening() {
+      if (Object.keys(appState.preAnswers).length < preQuestions.length) {
+        alert("Please answer all questions before submitting.");
+        return;
+      }
+      appState.preSubmitted = true;
+      document.getElementById('badge-pre').classList.remove('hidden');
+
+      // Style correct/incorrect responses
+      preQuestions.forEach(q => {
+        const selected = appState.preAnswers[q.id];
+        preQuestions.find(curr => curr.id === q.id).options.forEach(opt => {
+          const btn = document.getElementById(`opt-pre-${q.id}-${opt.key}`);
+          if (opt.key === q.correct) {
+            btn.className = "w-full text-left p-3.5 rounded-xl border text-xs md:text-sm bg-emerald-100 border-emerald-300 text-emerald-800 font-medium transition-all flex items-start gap-3";
+          } else if (opt.key === selected) {
+            btn.className = "w-full text-left p-3.5 rounded-xl border text-xs md:text-sm bg-rose-500 text-white border-rose-500 transition-all flex items-start gap-3 font-medium";
+          } else {
+            btn.className = "w-full text-left p-3.5 rounded-xl border text-xs md:text-sm bg-slate-50 border-slate-200 text-slate-400 transition-all flex items-start gap-3";
+          }
+        });
+        document.getElementById(`explanation-pre-${q.id}`).classList.remove('hidden');
+      });
+
+      // Update button action to 'Reset'
+      const btn = document.getElementById('btn-pre-action');
+      btn.innerText = "Try Pre-Listening Again";
+      btn.onclick = resetPreListening;
+      document.getElementById('btn-pre-next').classList.remove('hidden');
+    }
+
+    function resetPreListening() {
+      appState.preAnswers = {};
+      appState.preSubmitted = false;
+      document.getElementById('badge-pre').classList.add('hidden');
+      document.getElementById('btn-pre-next').classList.add('hidden');
+      
+      const btn = document.getElementById('btn-pre-action');
+      btn.innerHTML = `Check Pre-Listening Answers <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>`;
+      btn.onclick = submitPreListening;
+      
+      renderPreQuestions();
+    }
+
+    // Submit While-Listening Stage
+    function submitWhileListening() {
+      if (Object.keys(appState.whileAnswers).length < whileQuestions.length) {
+        alert("Please answer all questions before submitting.");
+        return;
+      }
+      appState.whileSubmitted = true;
+      document.getElementById('badge-while').classList.remove('hidden');
+
+      // Style correct/incorrect responses
+      whileQuestions.forEach(q => {
+        const selected = appState.whileAnswers[q.id];
+        whileQuestions.find(curr => curr.id === q.id).options.forEach(opt => {
+          const btn = document.getElementById(`opt-while-${q.id}-${opt.key}`);
+          if (opt.key === q.correct) {
+            btn.className = "w-full text-left p-3 rounded-xl border text-xs md:text-sm bg-emerald-100 border-emerald-300 text-emerald-800 font-semibold transition-all flex items-start gap-2";
+          } else if (opt.key === selected) {
+            btn.className = "w-full text-left p-3 rounded-xl border text-xs md:text-sm bg-rose-500 text-white border-rose-500 transition-all flex items-start gap-2 font-medium shadow-sm";
+          } else {
+            btn.className = "w-full text-left p-3 rounded-xl border text-xs md:text-sm bg-slate-50 border-slate-200 text-slate-400 transition-all flex items-start gap-2";
+          }
+        });
+        document.getElementById(`explanation-while-${q.id}`).classList.remove('hidden');
+      });
+
+      // Update button action to 'Reset'
+      const btn = document.getElementById('btn-while-action');
+      btn.innerText = "Reset Listening Task";
+      btn.onclick = resetWhileListening;
+      document.getElementById('btn-while-next').classList.remove('hidden');
+    }
+
+    function resetWhileListening() {
+      appState.whileAnswers = {};
+      appState.whileSubmitted = false;
+      document.getElementById('badge-while').classList.add('hidden');
+      document.getElementById('btn-while-next').classList.add('hidden');
+      
+      const btn = document.getElementById('btn-while-action');
+      btn.innerHTML = `Verify Answers <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>`;
+      btn.onclick = submitWhileListening;
+      
+      renderWhileQuestions();
+    }
+
+    // Submit Post-Listening Stage
+    function submitPostListening() {
+      if (Object.keys(appState.postAnswers).length < postQuestions.length) {
+        alert("Please answer all questions before submitting.");
+        return;
+      }
+      appState.postSubmitted = true;
+      document.getElementById('badge-post').classList.remove('hidden');
+
+      // Style correct/incorrect responses
+      postQuestions.forEach(q => {
+        const selected = appState.postAnswers[q.id];
+        postQuestions.find(curr => curr.id === q.id).options.forEach(opt => {
+          const btn = document.getElementById(`opt-post-${q.id}-${opt.key}`);
+          if (opt.key === q.correct) {
+            btn.className = "w-full text-left p-3.5 rounded-xl border text-xs md:text-sm bg-emerald-100 border-emerald-300 text-emerald-800 font-medium transition-all flex items-start gap-3";
+          } else if (opt.key === selected) {
+            btn.className = "w-full text-left p-3.5 rounded-xl border text-xs md:text-sm bg-rose-500 text-white border-rose-500 transition-all flex items-start gap-3 font-medium";
+          } else {
+            btn.className = "w-full text-left p-3.5 rounded-xl border text-xs md:text-sm bg-slate-50 border-slate-200 text-slate-400 transition-all flex items-start gap-3";
+          }
+        });
+        document.getElementById(`explanation-post-${q.id}`).classList.remove('hidden');
+      });
+
+      // Update button action to 'Reset'
+      const btn = document.getElementById('btn-post-action');
+      btn.innerText = "Try Again";
+      btn.onclick = resetPostListening;
+      document.getElementById('btn-post-next').classList.remove('hidden');
+    }
+
+    function resetPostListening() {
+      appState.postAnswers = {};
+      appState.postSubmitted = false;
+      document.getElementById('badge-post').classList.add('hidden');
+      document.getElementById('btn-post-next').classList.add('hidden');
+      
+      const btn = document.getElementById('btn-post-action');
+      btn.innerHTML = `Verify Post-Listening Answers <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>`;
+      btn.onclick = submitPostListening;
+      
+      renderPostQuestions();
+    }
+
+    // AUDIO MANAGEMENT
+    function togglePlay() {
+      const audioEl = document.getElementById('html5-audio');
+      
+      if (appState.useSyntheticVoice) {
+        playSyntheticDialogue();
+        return;
+      }
+
+      if (appState.audioPlaying) {
+        audioEl.pause();
+        appState.audioPlaying = false;
+        updateAudioButtonUI();
+      } else {
+        audioEl.play()
+          .then(() => {
+            appState.audioPlaying = true;
+            appState.audioError = false;
+            updateAudioButtonUI();
+          })
+          .catch(err => {
+            console.warn("Media resource load blocked by iframe context. Activating highly optimized Sarah/Mark synthetic fallback.", err);
+            appState.useSyntheticVoice = true;
+            appState.audioError = true;
+            document.getElementById('audio-alert-box').classList.remove('hidden');
+            
+            // Start the synthetic audio right away
+            playSyntheticDialogue();
+          });
+      }
+    }
+
+    function restartAudio() {
+      const audioEl = document.getElementById('html5-audio');
+      if (appState.useSyntheticVoice) {
+        if (window.speechSynthesis) {
+          window.speechSynthesis.cancel();
+        }
+        appState.audioPlaying = false;
+        setTimeout(() => {
+          playSyntheticDialogue();
+        }, 100);
+        return;
+      }
+
+      audioEl.currentTime = 0;
+      audioEl.play()
+        .then(() => {
+          appState.audioPlaying = true;
+          appState.audioError = false;
+          updateAudioButtonUI();
+        })
+        .catch(() => {
+          appState.useSyntheticVoice = true;
+          appState.audioError = true;
+          document.getElementById('audio-alert-box').classList.remove('hidden');
+          playSyntheticDialogue();
+        });
+    }
+
+    function handleAudioEnded() {
+      appState.audioPlaying = false;
+      updateAudioButtonUI();
+    }
+
+    function handleAudioError() {
+      appState.audioError = true;
+      appState.useSyntheticVoice = true;
+      document.getElementById('audio-alert-box').classList.remove('hidden');
+    }
+
+    // Beautiful Multi-Speaker Speech Synthesis Dialogue Engine (True Gender separation)
+    function playSyntheticDialogue() {
+      const synth = window.speechSynthesis;
+      if (!synth) return;
+
+      if (appState.audioPlaying) {
+        synth.cancel();
+        appState.audioPlaying = false;
+        updateAudioButtonUI();
+        return;
+      }
+
+      appState.audioPlaying = true;
+      updateAudioButtonUI();
+      synth.cancel();
+
+      let currentLine = 0;
+
+      function speakNextLine() {
+        if (currentLine >= dialogueLines.length || !appState.audioPlaying) {
+          appState.audioPlaying = false;
+          updateAudioButtonUI();
+          return;
+        }
+
+        const line = dialogueLines[currentLine];
+        const utterance = new SpeechSynthesisUtterance(line.text);
+        utterance.lang = 'en-US';
+
+        // Choose proper gender-specific voice loaded by Web Speech API
+        if (line.speaker === 'Sarah') {
+          // Explicit Female Voice Assignment
+          if (appState.femaleVoice) {
+            utterance.voice = appState.femaleVoice;
+          }
+          utterance.pitch = 1.15; // Set higher pitch to make it sound feminine
+          utterance.rate = 0.95;  // Fluent, moderate pacing
+        } else {
+          // Explicit Male Voice Assignment
+          if (appState.maleVoice) {
+            utterance.voice = appState.maleVoice;
+          }
+          utterance.pitch = 0.85; // Set lower pitch to make it sound masculine
+          utterance.rate = 1.0;   // Confident pacing
+        }
+
+        utterance.onend = () => {
+          currentLine++;
+          speakNextLine();
+        };
+
+        utterance.onerror = () => {
+          appState.audioPlaying = false;
+          updateAudioButtonUI();
+        };
+
+        synth.speak(utterance);
+      }
+
+      speakNextLine();
+    }
+
+    function updateAudioButtonUI() {
+      const btn = document.getElementById('play-button-content');
+      const iconContainer = document.getElementById('audio-icon-container');
+      const instructionText = document.getElementById('audio-instructions');
+      const pill = document.getElementById('audio-pill');
+
+      if (appState.useSyntheticVoice) {
+        pill.innerText = "AI Interactive Voice Synthesizer";
+        pill.className = "bg-amber-400/20 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider";
+      }
+
+      if (appState.audioPlaying) {
+        // Change to pause
+        btn.innerHTML = `
+          <svg class="h-4 w-4 fill-slate-900" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          Pause Audio
+        `;
+        iconContainer.className = "bg-emerald-500 p-3 rounded-xl shadow-lg flex-shrink-0 animate-bounce";
+        instructionText.innerText = appState.useSyntheticVoice ? "AI Synthetic voice active (Sarah: Woman / Mark: Man)" : "Playing B1 dialogue audio track...";
+      } else {
+        // Change to play
+        btn.innerHTML = `
+          <svg class="h-4 w-4 fill-slate-900" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          Play Audio
+        `;
+        iconContainer.className = "bg-emerald-500 p-3 rounded-xl shadow-lg flex-shrink-0";
+        instructionText.innerText = appState.useSyntheticVoice ? "Press Play to start the AI Synthetic Voice" : "Press Play to start the MP3 audio.";
+      }
+    }
+
+    // Toggle Transcript display
+    function toggleTranscript() {
+      const box = document.getElementById('transcript-box');
+      const text = document.getElementById('transcript-toggle-text');
+      if (box.classList.contains('hidden')) {
+        box.classList.remove('hidden');
+        text.innerText = "Hide Transcript";
+      } else {
+        box.classList.add('hidden');
+        text.innerText = "View English Transcription";
+      }
+    }
+
+    // RENDER REPORTS & PERFORMANCE DASHBOARD
+    function renderDashboard() {
+      // 1. Pre-listening card score
+      const cardPre = document.getElementById('card-pre-content');
+      if (appState.preSubmitted) {
+        const score = calculateScore(appState.preAnswers, preQuestions);
+        const percent = getScorePercentage(appState.preAnswers, preQuestions);
+        cardPre.innerHTML = `
+          <p class="text-3xl font-extrabold text-teal-600 mt-2">${score} / ${preQuestions.length}</p>
+          <span class="text-[10px] bg-teal-200/50 text-teal-800 px-2.5 py-0.5 rounded-full font-bold inline-block mt-2">${percent}% Precision</span>
+        `;
+      }
+
+      // 2. While-listening card score
+      const cardWhile = document.getElementById('card-while-content');
+      if (appState.whileSubmitted) {
+        const score = calculateScore(appState.whileAnswers, whileQuestions);
+        const percent = getScorePercentage(appState.whileAnswers, whileQuestions);
+        cardWhile.innerHTML = `
+          <p class="text-3xl font-extrabold text-emerald-600 mt-2">${score} / ${whileQuestions.length}</p>
+          <span class="text-[10px] bg-emerald-200/50 text-emerald-800 px-2.5 py-0.5 rounded-full font-bold inline-block mt-2">${percent}% Precision</span>
+        `;
+      }
+
+      // 3. Post-listening card score
+      const cardPost = document.getElementById('card-post-content');
+      if (appState.postSubmitted) {
+        const score = calculateScore(appState.postAnswers, postQuestions);
+        const percent = getScorePercentage(appState.postAnswers, postQuestions);
+        cardPost.innerHTML = `
+          <p class="text-3xl font-extrabold text-indigo-600 mt-2">${score} / ${postQuestions.length}</p>
+          <span class="text-[10px] bg-indigo-200/50 text-indigo-800 px-2.5 py-0.5 rounded-full font-bold inline-block mt-2">${percent}% Precision</span>
+        `;
+      }
+
+      // Final Completeness Badge
+      const badgeContainer = document.getElementById('completion-badge-container');
+      if (appState.preSubmitted && appState.whileSubmitted && appState.postSubmitted) {
+        badgeContainer.innerHTML = `
+          <div class="p-6 bg-gradient-to-r from-amber-500 to-amber-600 text-white rounded-2xl flex flex-col sm:flex-row items-center gap-6 shadow-md">
+            <div class="bg-white/20 p-4 rounded-full">
+              <svg class="h-12 w-12 text-white animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m0-6v2m0-6H7.81a2 2 0 00-1.681 1.01l-4.12 7.152a2 2 0 001.68 3h16.62a2 2 0 001.68-3l-4.12-7.152a2 2 0 00-1.681-1.01H12z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold">Outstanding Achievement!</h3>
+              <p class="text-xs text-amber-100 mt-1 leading-relaxed">
+                You have successfully completed all three Listening Training Stages in 3BirdsLearning. You accurately parsed complex informal speech, extracted detailed workplace guidelines, and consolidated B1-level modal auxiliary verbs like 'must' and 'should'. Keep up the excellent work!
+              </p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // INITIALIZATION ON DOM LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      renderVocabularyBank();
+      renderPreQuestions();
+      renderWhileQuestions();
+      renderPostQuestions();
+    });
+  </script>
+</body>
+</html>
